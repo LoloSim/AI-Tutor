@@ -12,6 +12,24 @@ st.set_page_config(
     layout="wide",
 )
 
+# ==============================================================================
+# PROTECTION PAR MOT DE PASSE
+# ==============================================================================
+if "authentifie" not in st.session_state:
+    st.session_state.authentifie = False
+
+if not st.session_state.authentifie:
+    st.title("🔒 Accès restreint")
+    mot_de_passe = st.text_input("Entre le mot de passe pour accéder à l'assistant :", type="password")
+    if st.button("Se connecter"):
+        # Remplace par le mot de passe stocké dans les Secrets Streamlit
+        if mot_de_passe == st.secrets.get("APP_PASSWORD", ""):
+            st.session_state.authentifie = True
+            st.rerun()
+        else:
+            st.error("Mot de passe incorrect.")
+    st.stop()  # Empêche le reste de l'application (et les appels Gemini) de s'exécuter
+
 # Initialisation de la base SQLite
 ra.init_db()
 
